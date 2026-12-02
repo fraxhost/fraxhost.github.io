@@ -17,21 +17,32 @@
 }
 
 .pub-entry {
-  /* spacing below only, so the top of each column lines up */
-  padding: 0 0 0.9rem;
-  margin: 0 0 0.9rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--color-border);
   counter-increment: pub-counter;
-  break-inside: avoid; /* never split a paper across columns */
 }
 
-/* two columns, like a research paper: read down the left, then the right */
+.pub-entry:first-child { padding-top: 0; }
+
+/* ─── Two columns with aligned lines (like Experience) ──
+   Each paper spans 3 rows of the list grid via subgrid, so titles,
+   authors, and venue lines sit on the same lines across a row. */
 @media screen and (min-width: 900px) {
   .pub-list {
-    column-count: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2rem;
-    column-rule: 1px solid var(--color-border);
+    row-gap: 0;
   }
+
+  .pub-entry {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+
+  .pub-entry:nth-child(-n + 2) { padding-top: 0; }
 }
 
 .pub-paper-title {
