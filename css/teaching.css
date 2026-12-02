@@ -20,6 +20,50 @@
   flex-wrap: wrap;
 }
 
+/* ─── Philosophy key sentences + download ──────────── */
+.phil-key {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.phil-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.phil-toggle-btn,
+.phil-download { white-space: nowrap; }
+
+.phil-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.phil-download:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.phil-download:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
 /* ─── Philosophy summary / full toggle ─────────────── */
 .phil-toggle {
   display: inline-flex;
@@ -314,16 +358,24 @@
   color: var(--color-text-emphasized);
 }
 
+/* number beside the case name; wrapped name lines stay aligned */
+.engage-case {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
 .engage-num {
-  display: block;
-  margin-bottom: 0.15rem;
+  flex: none;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 400;
   color: var(--color-primary);
 }
 
-/* action column shaded like the class plan's activity column */
+/* shade columns 2 and 4 (engagement problem, action) so the
+   columns alternate, like the class plan's activity column */
+.engage-table tbody td:nth-child(2),
 .engage-table tbody td:last-child {
   background: var(--color-background-card);
 }
@@ -345,4 +397,216 @@
     letter-spacing: 0.06em;
     color: var(--color-text-muted);
   }
+}
+
+/* ─── Lecture slides ─────────────────────────────────── */
+/* all decks in one row; on narrow screens the row scrolls sideways */
+.slide-grid {
+  list-style: none;
+  padding: 0 0 0.25rem;
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 1fr);
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.slide-card { scroll-snap-align: start; }
+
+/* wide enough: the five decks share the row exactly, no scrolling */
+@media screen and (min-width: 700px) {
+  .slide-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.slide-card .teach-plan-name {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.slide-card .slide-num,
+.slide-card .slides-meta { font-size: 0.72rem; }
+
+.slide-card .phil-download { padding: 0.2rem 0.45rem; }
+
+.slide-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: var(--color-background-card);
+}
+
+.slide-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.slide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.slide-thumb-hint {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.slide-thumb:hover img { transform: scale(1.03); }
+.slide-thumb:hover .slide-thumb-hint,
+.slide-thumb:focus-visible .slide-thumb-hint { opacity: 1; }
+
+@media (hover: none) {
+  .slide-thumb-hint { opacity: 1; }
+}
+
+.slide-thumb:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.slide-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto; /* pin to the card bottom so rows line up */
+}
+
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem 0.6rem;
+  line-height: 1.45;
+}
+
+.slide-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-primary);
+}
+
+.slides-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Slide viewer (dialog) ─────────────────────────── */
+.slide-viewer {
+  width: min(94vw, 1200px);
+  max-height: 94vh;
+  padding: 0;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  background: var(--color-background-card);
+  color: var(--color-text);
+}
+
+.slide-viewer::backdrop { background: rgba(0, 0, 0, 0.75); }
+
+.sv-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sv-title {
+  flex: 1;
+  font-weight: 600;
+  color: var(--color-text-emphasized);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.sv-close,
+.sv-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.sv-close { width: 2rem; height: 2rem; }
+
+.sv-close:hover,
+.sv-nav:hover { color: var(--color-primary); border-color: var(--color-primary); }
+
+.sv-stage {
+  position: relative;
+}
+
+.sv-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+.sv-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  scroll-snap-align: start;
+  background: #fff;
+}
+
+.sv-nav {
+  position: absolute;
+  top: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-top: -1.2rem;
+  opacity: 0.85;
+}
+
+.sv-prev { left: 0.5rem; }
+.sv-next { right: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-thumb img { transition: none; }
+  .slide-thumb:hover img { transform: none; }
+  .sv-track { scroll-behavior: auto; }
 }

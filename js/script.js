@@ -90,7 +90,7 @@ applyScheme(getScheme());
 
   function labelOf(el) {
     var copy = el.cloneNode(true);
-    copy.querySelectorAll('button, [role="group"]').forEach(function (n) { n.remove(); });
+    copy.querySelectorAll('button, [role="group"], [data-toc-ignore]').forEach(function (n) { n.remove(); });
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 
