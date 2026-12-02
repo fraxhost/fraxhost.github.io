@@ -17,13 +17,22 @@
 }
 
 .pub-entry {
-  padding: 1rem 0;
+  /* spacing below only, so the top of each column lines up */
+  padding: 0 0 0.9rem;
+  margin: 0 0 0.9rem;
   border-bottom: 1px solid var(--color-border);
   counter-increment: pub-counter;
-  text-align: justify;
+  break-inside: avoid; /* never split a paper across columns */
 }
 
-.pub-entry:first-child { padding-top: 0; }
+/* two columns, like a research paper: read down the left, then the right */
+@media screen and (min-width: 900px) {
+  .pub-list {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--color-border);
+  }
+}
 
 .pub-paper-title {
   font-size: 1rem;
@@ -52,7 +61,6 @@
   color: var(--color-text-muted);
   margin-bottom: 0.3rem;
   line-height: 1.5;
-  text-align: justify;
 }
 
 .pub-authors strong {

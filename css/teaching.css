@@ -12,6 +12,16 @@
 
 .teach-title-spaced { margin-top: 2rem; }
 
+/* one-line "what this shows" note at the end of each section */
+.teach-takeaway {
+  margin: 0.75rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.75rem;
+  border-left: 2px solid var(--color-primary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-emphasized);
+}
+
 .teach-title-row {
   display: flex;
   align-items: center;
@@ -22,9 +32,9 @@
 
 /* ─── Philosophy key sentences + download ──────────── */
 .phil-key {
-  text-decoration: underline;
+  text-decoration: underline dotted;
   text-decoration-color: var(--color-primary);
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
@@ -275,6 +285,36 @@
 
 
 
+/* ─── Class plan, two blocks per row (6 columns) ───── */
+/* Second header only exists for the two-up layout. */
+.teach-plan-head-2 { display: none; }
+
+@media screen and (min-width: 900px) {
+  .teach-plan-2up {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teach-plan-2up .teach-plan-head-2 { display: grid; }
+
+  .teach-plan-2up .teach-plan-row { grid-template-columns: 3.25rem 1fr 1fr; }
+
+  /* both header cells sit on the first line */
+  .teach-plan-2up .teach-plan-row:nth-child(2) { border-top: 0; }
+
+  /* divider between the left and right blocks */
+  .teach-plan-2up .teach-plan-row:nth-child(even) {
+    border-left: 1px solid var(--color-border-card);
+  }
+
+  .teach-plan-2up .teach-plan-head > span,
+  .teach-plan-2up .teach-plan-time,
+  .teach-plan-2up .teach-plan-cell { padding-left: 0.6rem; padding-right: 0.6rem; }
+
+  .teach-plan-2up .teach-plan-name { font-size: 0.85rem; }
+  .teach-plan-2up .teach-plan-desc { font-size: 0.8rem; }
+}
+
 /* ─── Syllabus design (matches sample class plan) ───── */
 .syllabus-table,
 .engage-table {
@@ -310,7 +350,17 @@
   color: var(--color-text-muted);
 }
 
-.syllabus-table thead th:first-child { width: 4.5rem; }
+/* two items per row: # | Section | What, twice (6 columns) */
+.syllabus-table { table-layout: fixed; }
+
+.syllabus-table th,
+.syllabus-table td { padding: 0.5rem 0.6rem; }
+
+.syllabus-table thead th:nth-child(3n + 1) { width: 2.75rem; }
+.syllabus-table thead th:nth-child(3n + 2) { width: 15%; }
+
+/* divider between the two halves */
+.syllabus-table .syllabus-split { border-left: 1px solid var(--color-border-card); }
 
 .syllabus-num {
   font-family: var(--font-mono);
@@ -320,14 +370,16 @@
 }
 
 .syllabus-table tbody th {
-  width: 38%;
-  font-size: 0.92rem;
+  font-size: 0.8rem;
+  padding-right: 0.4rem;
+  hyphens: auto; /* long words break with a hyphen, not into the next column */
+  overflow-wrap: break-word;
   font-weight: 600;
   color: var(--color-text-emphasized);
 }
 
-.syllabus-table tbody td:last-child {
-  font-size: 0.84rem;
+.syllabus-table .syllabus-what {
+  font-size: 0.8rem;
   color: var(--color-text);
   background: var(--color-background-card);
 }
@@ -340,6 +392,10 @@
   .syllabus-table tbody tr:first-child td:first-child { border-top: 0; }
   .syllabus-table tbody th { border-top: 0; padding-top: 0.1rem; }
   .syllabus-table tbody td.syllabus-num { padding-bottom: 0; }
+  .syllabus-table .syllabus-split {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
 }
 
 /* ─── Student engagement cases ──────────────────────── */
@@ -609,4 +665,114 @@
   .slide-thumb img { transition: none; }
   .slide-thumb:hover img { transform: none; }
   .sv-track { scroll-behavior: auto; }
+}
+
+/* ─── Teaching self-assessments (2 x 2 grid) ───────── */
+.assess-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media screen and (max-width: 700px) {
+  .assess-grid { grid-template-columns: 1fr; }
+}
+
+.assess-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.assess-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  background: var(--color-background-card);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-emphasized);
+}
+
+.assess-act {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.assess-note {
+  margin: -0.25rem 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.assess-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
+/* name | bar | score */
+.assess-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 2.75rem;
+  align-items: center;
+  column-gap: 0.6rem;
+  padding: 0.3rem 0.75rem;
+  line-height: 1.35;
+}
+
+.assess-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-emphasized);
+}
+
+.assess-bar {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.assess-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-marker);
+}
+
+/* highest score in each card stands out */
+.assess-top .assess-bar > span { background: var(--color-primary); }
+
+.assess-score {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.assess-top .assess-score { color: var(--color-primary); }
+
+/* what the scores mean together */
+.assess-reading {
+  margin: auto 0 0;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text);
 }
