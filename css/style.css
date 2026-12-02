@@ -336,6 +336,46 @@ a.sidebar-title-link:hover .site-name { text-decoration: underline; text-decorat
   line-height: 1.5;
 }
 
+/* ─── Name glitch (plays once per hover) ────────────── */
+.glitch { position: relative; display: inline-block; }
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch::before { color: #ff2e63; }
+.glitch::after  { color: #08d9d6; }
+
+a.sidebar-title-link:hover .glitch::before { animation: glitch-a 0.45s steps(1, end); }
+a.sidebar-title-link:hover .glitch::after  { animation: glitch-b 0.45s steps(1, end); }
+
+@keyframes glitch-a {
+  0%   { opacity: 1; clip-path: inset(10% 0 60% 0); transform: translate(-2px, -1px); }
+  20%  { clip-path: inset(65% 0 10% 0); transform: translate(2px, 1px); }
+  40%  { clip-path: inset(30% 0 45% 0); transform: translate(-3px, 0); }
+  60%  { clip-path: inset(80% 0 0 0);   transform: translate(2px, -1px); }
+  80%  { clip-path: inset(0 0 80% 0);   transform: translate(-1px, 1px); }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes glitch-b {
+  0%   { opacity: 1; clip-path: inset(55% 0 20% 0); transform: translate(2px, 1px); }
+  20%  { clip-path: inset(5% 0 75% 0);  transform: translate(-2px, -1px); }
+  40%  { clip-path: inset(40% 0 35% 0); transform: translate(3px, 0); }
+  60%  { clip-path: inset(0 0 70% 0);   transform: translate(-2px, 1px); }
+  80%  { clip-path: inset(75% 0 5% 0);  transform: translate(1px, -1px); }
+  100% { opacity: 0; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after { animation: none !important; }
+}
+
 .sidebar-section h2 {
   font-family: var(--font-family);
   font-size: 0.75rem;

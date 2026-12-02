@@ -1,0 +1,325 @@
+---
+layout: default
+page_name: Teaching
+active: teaching
+page_css: teaching
+---
+
+<div class="teach-title">Teaching Assistant</div>
+
+<ol class="teach-timeline">
+
+  <li class="teach-tl-item">
+    <div class="teach-tl-term">Fall 2026</div>
+    <div class="teach-course">CS 444/544: Software Security</div>
+    <div class="teach-place">University of Alabama</div>
+  </li>
+
+  <li class="teach-tl-item">
+    <div class="teach-tl-term">Fall 2026</div>
+    <div class="teach-course">CS 415/515: Software Design and Development</div>
+    <div class="teach-place">University of Alabama</div>
+  </li>
+
+</ol>
+
+<div class="teach-title teach-title-spaced teach-title-row">
+  <span>Teaching Philosophy</span>
+  <div class="phil-toggle" role="group" aria-label="Teaching philosophy view">
+    <button type="button" class="phil-toggle-btn" data-view="summary" aria-pressed="true">Summary</button>
+    <button type="button" class="phil-toggle-btn" data-view="full" aria-pressed="false">Full statement</button>
+  </div>
+</div>
+
+<div class="teach-philosophy" id="phil-summary">
+  <p>
+    I believe students learn best when they understand why an idea matters and
+    have a chance to use it. I start from what students already know and use
+    spoken explanations, written examples, and diagrams to make ideas easier
+    to follow. I give students with different levels of experience several
+    ways to participate, from worked examples and step-by-step tasks to time
+    to think before discussing. I set clear goals, give feedback that names a
+    strength and a next step, and adjust expectations for undergraduate and
+    graduate students. I keep improving my teaching by learning from
+    colleagues and from students&rsquo; work. By the end of a
+    course, I want students to be able to face an unfamiliar problem, choose
+    an approach, and explain why it&nbsp;fits.
+  </p>
+</div>
+
+<div class="teach-philosophy" id="phil-full" hidden>
+  <p>
+    I believe students learn best when they understand why an idea matters and have a chance to use it. My role is to show what it does, guide students through practice, and check what they can do on their own. I start with what students know. If twenty apples cost ten dollars, students can work out the price of one apple. Then I can ask them to compare the prices of two bags of different sizes. Their explanations show me whether they can use that same reasoning to make a choice on their own.
+  </p>
+  <p>
+    I use spoken explanations, written examples, and diagrams to make ideas easier to follow. In software design, I might draw how the parts of an appointment booking system work together. I can explain what happens when a user requests an appointment, then give students a written example to revisit. Once they understand the diagram, I can ask what should happen when two people request the same appointment. This gives students a reason to study how the parts interact and a chance to explain a design choice to a classmate.
+  </p>
+  <p>
+    My lesson plan for Software Design and Development (CS 415/515) puts these ideas into practice. I would ask students to name software they use and describe what it helps them do. Their answers would lead into a discussion of how software engineering includes planning, design, and testing as well as programming. I would then ask pairs of students to outline how they would build one simple feature. A short quiz would show which ideas need another example. I would close by linking the main ideas to the next workshop.
+  </p>
+  <p>
+    Students enter a computing course with different levels of experience and confidence. I would give students time to write down an idea before sharing it with a partner or the class, which gives them several ways to participate. In workshops, I would give a worked example and break the first task into steps. This gives students a place to start on an unfamiliar task. Early finishers could explore what happens when a requirement changes. I would use written work and class discussion to judge what students understand.
+  </p>
+  <p>
+    I want students to know what they are working toward and how they can show their progress. In Software Design and Development, the goal is to design and build software that can grow. One assignment could ask students to divide a system into parts and explain what each part does. A later task could ask them to revise it for a new requirement. I would review what changed, why it changed, and whether the design still meets the original requirements. My feedback would identify a strength and suggest a next step.
+  </p>
+  <p>
+    In a course that serves both undergraduate and graduate students, I would use a shared problem and adjust the expectations. Undergraduate students might work from a set of requirements, compare two designs, and explain their choice. Graduate students could analyze the same software design problem with less guidance. I would ask them to identify assumptions, draw on research or technical documentation, and explain when their chosen design might fail. Both groups would practice explaining their decisions. The graduate task would place more responsibility on students to decide what evidence they need.
+  </p>
+  <p>
+    I first learned to teach by watching my professors and educational videos. I noticed how instructors introduced difficult ideas and helped me follow their reasoning. I plan to keep learning from colleagues, teaching resources, and the University of Alabama’s Teaching Academy. I also plan to review my teaching several times a semester. Student reflections and answers from quizzes and workshops show where students get stuck. I can then revise an example, adjust the pace, or change an activity during the course.
+  </p>
+  <p>
+    By the end of a course, I want students to be able to face an unfamiliar problem, choose an approach, and explain why it fits. I can help them develop that judgment by giving them chances to practice it throughout the course. In a final software design task, I might ask students to read a description of a problem and propose a solution. They would explain which details shaped their choice and what new information might change it. That explanation would help me see how they approach problems on their own.
+  </p>
+</div>
+
+<script>
+  (function () {
+    var views = {
+      summary: document.getElementById("phil-summary"),
+      full: document.getElementById("phil-full"),
+    };
+    var buttons = document.querySelectorAll(".phil-toggle-btn");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var view = btn.dataset.view;
+        Object.keys(views).forEach(function (k) {
+          views[k].hidden = k !== view;
+        });
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+      });
+    });
+  })();
+</script>
+
+<div class="teach-title teach-title-spaced">10-Minute Teaching Demonstration</div>
+
+<div class="teach-video">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/3BSjAa1klV0"
+    title="Teaching demo"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+</div>
+
+<div class="teach-title teach-title-spaced">Syllabus Design</div>
+
+<p class="teach-plan-intro">
+  The sections I include when designing a course syllabus, shown for
+  <strong>CS 415/515: Software Design and Development</strong>.
+</p>
+
+<table class="syllabus-table">
+  <thead>
+    <tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">What to include</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="syllabus-num">01</td>
+      <th scope="row">Course Information</th>
+      <td>CS 415/515, n-th semester, 3 credits, TR 03:00&ndash;04:45</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">02</td>
+      <th scope="row">Instructor Information</th>
+      <td>Ahmed Ryan, <a href="mailto:aryan9@crimson.ua.edu">aryan9@crimson.ua.edu</a>, MW 09:00&ndash;11:00</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">03</td>
+      <th scope="row">Course Description</th>
+      <td>This course is about designing and developing software products.</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">04</td>
+      <th scope="row">Prerequisites</th>
+      <td>Students should have basic knowledge of programming.</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">05</td>
+      <th scope="row">Student Learning Outcomes</th>
+      <td>Their outcomes from last week's activity</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">06</td>
+      <th scope="row">Required Materials / Technology</th>
+      <td>Texts, software, hardware, accounts, etc.</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">07</td>
+      <th scope="row">Outline of Topics</th>
+      <td>Major topics/units in the course</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">08</td>
+      <th scope="row">Exams &amp; Assignments</th>
+      <td>What students will do to demonstrate learning</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">09</td>
+      <th scope="row">Grading Policy</th>
+      <td>How work is evaluated and how course grades are determined</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">10</td>
+      <th scope="row">Missed/Late Coursework Policy</th>
+      <td>Late or missed work is penalized by 10% if appropriate reason is not stated.</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">11</td>
+      <th scope="row">Attendance / Participation Policy</th>
+      <td>Students are expected to attend every class because there will be workshops in every class, which will be explained by the TA during the class.</td>
+    </tr>
+    <tr>
+      <td class="syllabus-num">12</td>
+      <th scope="row">Course Schedule</th>
+      <td>Sequence of topics, activities, assessments, and major dates</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="teach-title teach-title-spaced">Sample Class Plan</div>
+
+<p class="teach-plan-intro">
+  A 75-minute session on <strong>software security</strong>: five 15-minute
+  parts, each paired with a short active-learning exercise.
+</p>
+
+<ol class="teach-plan">
+
+  <li class="teach-plan-row teach-plan-head" aria-hidden="true">
+    <span>Min</span><span>Topic</span><span>Activity</span>
+  </li>
+
+  <li class="teach-plan-row">
+    <div class="teach-plan-time">0&ndash;15</div>
+    <div class="teach-plan-cell">
+      <div class="teach-plan-name">Security risks</div>
+      <div class="teach-plan-desc">Threats, vulnerabilities, and their impact on users.</div>
+    </div>
+    <div class="teach-plan-cell teach-plan-activity">
+      <div class="teach-plan-name">Translate That!</div>
+      <div class="teach-plan-desc">Explain how a software flaw can affect someone using the app.</div>
+    </div>
+  </li>
+
+  <li class="teach-plan-row">
+    <div class="teach-plan-time">15&ndash;30</div>
+    <div class="teach-plan-cell">
+      <div class="teach-plan-name">Core concepts</div>
+      <div class="teach-plan-desc">Authentication and authorization. Least privilege.</div>
+    </div>
+    <div class="teach-plan-cell teach-plan-activity">
+      <div class="teach-plan-name">Mini-quiz</div>
+      <div class="teach-plan-desc">Answer two access control questions, then agree on answers as a team.</div>
+    </div>
+  </li>
+
+  <li class="teach-plan-row">
+    <div class="teach-plan-time">30&ndash;45</div>
+    <div class="teach-plan-cell">
+      <div class="teach-plan-name">Secure coding</div>
+      <div class="teach-plan-desc">SQL injection and how parameterized queries help prevent it.</div>
+    </div>
+    <div class="teach-plan-cell teach-plan-activity">
+      <div class="teach-plan-name">Quick Write</div>
+      <div class="teach-plan-desc">Take 60 seconds to explain why adding user input to a SQL string can be risky.</div>
+    </div>
+  </li>
+
+  <li class="teach-plan-row">
+    <div class="teach-plan-time">45&ndash;60</div>
+    <div class="teach-plan-cell">
+      <div class="teach-plan-name">Security review</div>
+      <div class="teach-plan-desc">Evidence, risk, and how to prioritize security fixes.</div>
+    </div>
+    <div class="teach-plan-cell teach-plan-activity">
+      <div class="teach-plan-name">Think&ndash;Pair&ndash;Share</div>
+      <div class="teach-plan-desc">Choose which Jenkins fix to make first. Compare your reasoning.</div>
+    </div>
+  </li>
+
+  <li class="teach-plan-row">
+    <div class="teach-plan-time">60&ndash;75</div>
+    <div class="teach-plan-cell">
+      <div class="teach-plan-name">Wrap-up</div>
+      <div class="teach-plan-desc">Review how to prevent flaws and prioritize fixes.</div>
+    </div>
+    <div class="teach-plan-cell teach-plan-activity">
+      <div class="teach-plan-name">3-2-1</div>
+      <div class="teach-plan-desc">List 3 things you learned, 2 ideas that stood out, and 1 question.</div>
+    </div>
+  </li>
+
+</ol>
+
+<div class="teach-title teach-title-spaced">Student Engagement Cases</div>
+
+<p class="teach-plan-intro">
+  How I would respond to eight common student engagement cases.
+</p>
+
+<table class="engage-table">
+  <thead>
+    <tr>
+      <th scope="col">Case</th>
+      <th scope="col">Engagement problem?</th>
+      <th scope="col">What might be contributing?</th>
+      <th scope="col">What I would do Monday morning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row"><span class="engage-num">01</span>Bored expert</th>
+      <td data-label="Engagement problem?">Yes. The work feels too easy.</td>
+      <td data-label="What might be contributing?">The student may already know the material.</td>
+      <td data-label="What I would do Monday morning">Ask them to show what they know. Then offer a harder version of the task.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">02</span>Defeated novice</th>
+      <td data-label="Engagement problem?">Yes. The student is losing confidence.</td>
+      <td data-label="What might be contributing?">They may be comparing themselves with classmates who have more experience.</td>
+      <td data-label="What I would do Monday morning">Give them a short task with clear steps. Point out one thing they did well.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">03</span>Grade optimizer</th>
+      <td data-label="Engagement problem?">Yes. The grade is their main concern.</td>
+      <td data-label="What might be contributing?">They may be under grade pressure or unsure why the topic matters.</td>
+      <td data-label="What I would do Monday morning">Explain what earns credit. Show how the skill solves a problem they might face.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">04</span>Silent student</th>
+      <td data-label="Engagement problem?">No. Their work shows strong understanding.</td>
+      <td data-label="What might be contributing?">They may feel more comfortable contributing in writing.</td>
+      <td data-label="What I would do Monday morning">Offer a written response option. Ask privately how they prefer to participate.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">05</span>Overwhelmed student</th>
+      <td data-label="Engagement problem?">Mainly a pacing problem.</td>
+      <td data-label="What might be contributing?">The activities may move too fast or involve too many steps at once.</td>
+      <td data-label="What I would do Monday morning">Break the task into steps. Check in after the first step.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">06</span>Unprepared student</th>
+      <td data-label="Engagement problem?">Yes. Missing preparation limits participation.</td>
+      <td data-label="What might be contributing?">Time, access, or unclear expectations may be getting in the way.</td>
+      <td data-label="What I would do Monday morning">Ask privately what makes preparation hard. Give them one clear task to complete before the next class.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">07</span>Anxious participant</th>
+      <td data-label="Engagement problem?">Yes. Whole-class discussion is a barrier.</td>
+      <td data-label="What might be contributing?">Being called on without warning may make it harder to respond.</td>
+      <td data-label="What I would do Monday morning">Share the question first. Give students time to write or talk with a partner before inviting volunteers.</td>
+    </tr>
+    <tr>
+      <th scope="row"><span class="engage-num">08</span>Enthusiastic but shallow student</th>
+      <td data-label="Engagement problem?">Yes. The student participates, but gaps in understanding remain.</td>
+      <td data-label="What might be contributing?">They may answer from memory without checking their reasoning.</td>
+      <td data-label="What I would do Monday morning">Ask them to explain an answer in writing and apply the idea to a new example. Give feedback on where their reasoning breaks down.</td>
+    </tr>
+  </tbody>
+</table>

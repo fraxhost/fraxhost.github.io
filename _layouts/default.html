@@ -69,10 +69,12 @@
       <a href="/" {% if page.active == "about" %} class="active" {% endif %}>About Me</a>
       <a href="/html/experience.html" {% if page.active == "experience" %} class="active" {% endif %}>Experience</a>
       <a href="/html/publication.html" {% if page.active == "publication" %} class="active" {% endif %}>Publications</a>
+      <a href="/html/teaching.html" {% if page.active == "teaching" %} class="active" {% endif %}>Teaching</a>
       <a href="/html/project.html" {% if page.active == "project" %} class="active" {% endif %}>Projects</a>
       <a href="/html/skill.html" {% if page.active == "skill" %} class="active" {% endif %}>Skills</a>
-      <a href="/html/extracurricular.html" {% if page.active == "extracurricular" %} class="active" {% endif %}>Service</a>
-      <a href="/html/blog.html" {% if page.active == "blog" %} class="active" {% endif %}>Blog</a>
+      <a href="/html/extracurricular.html" {% if page.active == "extracurricular" %} class="active" {% endif %}>Services</a>
+      <a href="/html/events.html" {% if page.active == "events" %} class="active" {% endif %}>Events</a>
+      <a href="/html/gallery.html" {% if page.active == "gallery" %} class="active" {% endif %}>Gallery</a>
     </div>
 
     <!-- Layout -->
@@ -88,7 +90,7 @@
                 class="sidebar-avatar-icon"
                 alt="Ahmed Ryan"
               />
-              <span class="site-name">Ahmed Ryan</span>
+              <span class="site-name glitch" data-text="Ahmed Ryan">Ahmed Ryan</span>
             </a>
             <button
               class="icon-btn"
@@ -116,6 +118,9 @@
             <a href="/html/publication.html" {% if page.active == "publication" %} class="active" {% endif %}>
               <i class="fas fa-file-alt fa-fw" style="color: #ffa657"></i> Publications
             </a>
+            <a href="/html/teaching.html" {% if page.active == "teaching" %} class="active" {% endif %}>
+              <i class="fas fa-graduation-cap fa-fw" style="color: #56d4dd"></i> Teaching
+            </a>
             <a href="/html/project.html" {% if page.active == "project" %} class="active" {% endif %}>
               <i class="fas fa-laptop fa-fw" style="color: #3fb950"></i> Projects
             </a>
@@ -123,10 +128,13 @@
               <i class="fas fa-code fa-fw" style="color: #79c0ff"></i> Skills
             </a>
             <a href="/html/extracurricular.html" {% if page.active == "extracurricular" %} class="active" {% endif %}>
-              <i class="fas fa-handshake fa-fw" style="color: #f778ba"></i> Service
+              <i class="fas fa-handshake fa-fw" style="color: #f778ba"></i> Services
             </a>
-            <a href="/html/blog.html" {% if page.active == "blog" %} class="active" {% endif %}>
-              <i class="fas fa-pen-nib fa-fw" style="color: #e2b96f"></i> Blog
+            <a href="/html/events.html" {% if page.active == "events" %} class="active" {% endif %}>
+              <i class="fas fa-calendar-days fa-fw" style="color: #e3b341"></i> Events
+            </a>
+            <a href="/html/gallery.html" {% if page.active == "gallery" %} class="active" {% endif %}>
+              <i class="fas fa-images fa-fw" style="color: #ff7b72"></i> Gallery
             </a>
           </nav>
         </div>
@@ -217,7 +225,7 @@
 
         <footer class="footer">
           <div class="footer-inner">
-            <span class="footer-copy">Ahmed Ryan &copy; 2025</span>
+            <span class="footer-copy">Ahmed Ryan &copy; {{ site.time | date: "%Y" }}</span>
             <div class="footer-links">
               <a href="mailto:aryan9@crimson.ua.edu" aria-label="Email">
                 <i class="fas fa-envelope" style="color: #ea4335"></i>

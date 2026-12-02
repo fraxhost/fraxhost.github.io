@@ -1,0 +1,175 @@
+/* ─── Header + filters ──────────────────────────────── */
+.ev-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.ev-title {
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.ev-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ev-filter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--border-radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.ev-filter:hover { color: var(--color-text-emphasized); }
+
+.ev-filter[aria-pressed="true"] {
+  background: var(--color-background-card);
+  color: var(--color-primary);
+}
+
+.ev-filter:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* ─── Timeline ──────────────────────────────────────── */
+/* rail runs down the left; years and items hang off it */
+.ev-timeline {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.ev-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: var(--color-border-hover);
+}
+
+.ev-year + .ev-year { margin-top: 1.5rem; }
+
+.ev-year-label {
+  position: relative;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
+/* hollow ring for each year */
+.ev-year-label::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.6rem + 0.3rem - 6px);
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: var(--color-background);
+}
+
+.ev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ev-item {
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.ev-item:last-child { padding-bottom: 0; }
+
+/* solid dot for each event */
+.ev-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.6rem + 0.3rem - 3px);
+  top: 0.4rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-marker);
+  box-shadow: 0 0 0 3px var(--color-background);
+}
+
+.ev-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.ev-when {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.ev-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+  padding: 0 6px;
+  border-radius: 10px;
+}
+
+.ev-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text-emphasized);
+}
+
+.ev-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ev-name a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.ev-org {
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.ev-detail {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}

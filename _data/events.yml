@@ -1,0 +1,256 @@
+# Events timeline (html/events.html)
+#
+# The page sorts by `date`, newest first, and groups by year.
+#   date:     "YYYY-MM-DD". Use "00" for an unknown month or day
+#             (e.g. "2022-00-00"); those entries sort to the end of their year.
+#   when:     the date label shown on the page.
+#   category: education | research | publication | teaching | industry | service | achievement
+#   title, org, detail, link: optional text shown on the page (link wraps the title).
+
+# ─── 2026 ─────────────────────────────────────────────
+- date: "2026-11-02"
+  when: "Nov 2, 2026"
+  category: teaching
+  title: "First class lecture"
+  org: "CS 415/515: Software Design and Development"
+  detail: "Delivered a 75-minute lecture on Software Configuration Management."
+
+- date: "2026-10-06"
+  when: "Oct 6, 2026"
+  category: research
+  title: "Presented at ICMLA 2026"
+  detail: "Presented research on the performance of large language models in detecting MITRE ATT&CK techniques."
+
+- date: "2026-09-00"
+  when: "Sep 2026"
+  category: publication
+  title: "Investigating Developer-Reported Software Security Testing Challenges"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2609.12008"
+
+- date: "2026-08-15"
+  when: "Aug 2026"
+  category: teaching
+  title: "Teaching Assistant, Fall 2026"
+  org: "University of Alabama"
+  detail: "CS 444/544: Software Security and CS 415/515: Software Design and Development."
+
+- date: "2026-08-00"
+  when: "Aug 2026"
+  category: publication
+  title: "Can Open-Weight LLMs Produce Kernel-Verified Coq Proofs? A Pilot Study"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2608.05420"
+
+- date: "2026-07-00"
+  when: "Jul 2026"
+  category: publication
+  title: "A Large-Scale Measurement of AI Bill of Materials Completeness in Hugging Face Models"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2607.17242"
+
+- date: "2026-07-00"
+  when: "Jul 2026"
+  category: publication
+  title: "Evaluating Open-Weight LLMs for Generating Structured Threat Information for Autonomous Vehicle Vulnerabilities"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2607.16175"
+
+- date: "2026-06-00"
+  when: "Jun 2026"
+  category: publication
+  title: "Evaluating Open-Source LLMs for Multi-Label ATT&CK Technique Classification on CTI Reports"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2606.18166"
+
+- date: "2026-06-00"
+  when: "Jun 2026"
+  category: publication
+  title: "Multi-Source Cybersecurity Logs: An ATT&CK-Labeled Dataset and SLM Evaluation"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2606.18190"
+
+- date: "2026-04-00"
+  when: "Apr 2026"
+  category: publication
+  title: "From Natural Language to Verified Code: Toward AI Assisted Problem-to-Code Generation with Dafny-Based Formal Verification"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2604.22601"
+
+- date: "2026-04-00"
+  when: "Apr 2026"
+  category: publication
+  title: "What Are Adversaries Doing? Automating Tactics, Techniques, and Procedures Extraction: A Systematic Review"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2604.02377"
+
+- date: "2026-02-00"
+  when: "Feb 2026"
+  category: publication
+  title: "An Evaluation of Large Language Models for Detection of Malicious Python Packages"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2602.16304"
+
+- date: "2026-00-00"
+  when: "2026"
+  category: publication
+  title: "Investigating Co-occurrences of MITRE ATT&CK Techniques"
+  org: "Computers & Security, Article 105042"
+
+# ─── 2025 ─────────────────────────────────────────────
+- date: "2025-12-00"
+  when: "Dec 2025"
+  category: publication
+  title: "Unveiling Malicious Logic: Towards a Statement-Level Taxonomy and Dataset for Securing Python Packages"
+  org: "arXiv preprint"
+  link: "https://arxiv.org/abs/2512.12559"
+
+- date: "2025-08-02"
+  when: "Aug 2025"
+  category: education
+  title: "Started PhD in Computer Science"
+  org: "University of Alabama, Tuscaloosa, AL, USA"
+  detail: "Advisor: Dr. Rayhanur Rahman. Focus: Software Supply Chain Security."
+
+- date: "2025-08-01"
+  when: "Aug 2025 – Present"
+  category: research
+  title: "Graduate Research Assistant"
+  org: "Dr. Rayhanur Rahman’s Lab, University of Alabama"
+  detail: "Researching software supply chain security with a focus on malicious package detection using machine learning."
+
+- date: "2025-03-00"
+  when: "Mar 2025"
+  category: achievement
+  title: "Introductory Regression Test Writing with Postman Learning Path"
+  org: "SecureFlag"
+
+- date: "2025-02-00"
+  when: "Feb 2025"
+  category: achievement
+  title: "OWASP Top 10:2021 in .NET with C# Learning Path"
+  org: "SecureFlag"
+
+# ─── 2024 ─────────────────────────────────────────────
+- date: "2024-09-02"
+  when: "Sep 2024"
+  category: achievement
+  title: "TryHackMe: Pre Security, Introduction to Cyber Security, and Complete Beginner"
+  org: "TryHackMe"
+
+- date: "2024-09-01"
+  when: "Sep 1, 2024"
+  category: achievement
+  title: "IELTS Academic: Overall 8.0"
+  org: "British Council"
+
+- date: "2024-07-00"
+  when: "Jul 2024 – May 2025"
+  category: industry
+  title: "Software Engineer"
+  org: "Cefalo Bangladesh Ltd."
+  detail: "Developed a Hotel, Restaurant, and Canteen Management System for Plorea."
+
+- date: "2024-06-00"
+  when: "Jun 2024 – Aug 2025"
+  category: research
+  title: "Research Associate"
+  org: "Intelligent Systems and HCI Research Group"
+  detail: "Worked on Automated Community Smell Detection Using In-Context Learning Capabilities of GPT."
+
+# ─── 2023 ─────────────────────────────────────────────
+- date: "2023-10-00"
+  when: "Oct 2023"
+  category: achievement
+  title: "Responsive Web Design"
+  org: "freeCodeCamp"
+
+- date: "2023-09-00"
+  when: "Sep 2023"
+  category: achievement
+  title: "Foundational C# With Microsoft"
+  org: "freeCodeCamp"
+
+- date: "2023-05-00"
+  when: "May 2023 – Oct 2023"
+  category: industry
+  title: "Technical Writer"
+  org: "Code Maze"
+
+- date: "2023-03-00"
+  when: "Mar 2023 – Present"
+  category: service
+  title: "Advisory Committee Member"
+  org: "IIT Software Engineers' Community"
+
+- date: "2023-01-00"
+  when: "Jan 2023 – Jun 2024"
+  category: industry
+  title: "Associate Software Engineer"
+  org: "Cefalo Bangladesh Ltd."
+
+# ─── 2022 ─────────────────────────────────────────────
+- date: "2022-02-00"
+  when: "Feb 2022 – Mar 2023"
+  category: service
+  title: "President"
+  org: "IIT Software Engineers' Community"
+
+- date: "2022-01-00"
+  when: "Jan 2022 – Dec 2022"
+  category: industry
+  title: "Trainee Software Engineer"
+  org: "Cefalo Bangladesh Ltd."
+
+- date: "2022-00-00"
+  when: "2022"
+  category: education
+  title: "Completed BSc in Software Engineering"
+  org: "Institute of Information Technology, University of Dhaka"
+
+# ─── 2020 ─────────────────────────────────────────────
+- date: "2020-02-00"
+  when: "Feb 2020 – Mar 2022"
+  category: service
+  title: "Assistant General Secretary"
+  org: "IIT Software Engineers' Community"
+
+- date: "2020-00-00"
+  when: "2020"
+  category: achievement
+  title: "National Cyber Drill: Top 20 of 234 teams"
+  org: "BGD e-Gov CIRT"
+  detail: "Capture the Flag competition with teams from banks, organizations, and universities nationwide."
+
+# ─── 2019 ─────────────────────────────────────────────
+- date: "2019-03-00"
+  when: "Mar 2019 – Feb 2020"
+  category: service
+  title: "Assistant Office Secretary"
+  org: "IIT Software Engineers' Community"
+
+# ─── 2018 ─────────────────────────────────────────────
+- date: "2018-00-00"
+  when: "2018"
+  category: education
+  title: "Started BSc in Software Engineering"
+  org: "Institute of Information Technology, University of Dhaka"
+
+# ─── School ───────────────────────────────────────────
+- date: "2017-00-00"
+  when: "2017"
+  category: education
+  title: "HSC"
+  org: "Notre Dame College, Dhaka, Bangladesh"
+
+- date: "2015-00-00"
+  when: "2015"
+  category: education
+  title: "SSC"
+  org: "Military Collegiate School, Khulna, Bangladesh"
+
+- date: "2012-00-00"
+  when: "2012"
+  category: education
+  title: "JSC"
+  org: "Military Collegiate School, Khulna, Bangladesh"
