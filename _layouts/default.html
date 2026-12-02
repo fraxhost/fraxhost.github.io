@@ -219,8 +219,12 @@
 
       <!-- Main wrapper -->
       <div class="main-wrapper">
-        <main>
+        <main class="page-body">
           <div class="main-content">{{ content }}</div>
+          <nav class="page-toc" id="page-toc" aria-label="On this page" hidden>
+            <p class="toc-label">On this page</p>
+            <ul class="toc-list" id="toc-list"></ul>
+          </nav>
         </main>
 
         <footer class="footer">

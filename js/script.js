@@ -69,6 +69,78 @@ applyScheme(getScheme());
   });
 });
 
+// ── Page table of contents ───────────────────────────
+// Lists each page's section titles in the right-hand rail and
+// highlights the section currently in view. Shown only when a page
+// has at least two sections (CSS hides it below 1300px).
+(function () {
+  var toc = document.getElementById('page-toc');
+  var list = document.getElementById('toc-list');
+  var content = document.querySelector('.main-content');
+  if (!toc || !list || !content) return;
+
+  var TOP = [
+    '.about-section-heading', '.experience-title', '.extracurricular-title',
+    '.project-title', '.skill-title', '.teach-title', '.ev-year-label',
+    '.pub-title', '.gallery-title',
+  ];
+  var SUB = ['.skill-subtitle'];
+  var headings = content.querySelectorAll(TOP.concat(SUB).join(','));
+  if (headings.length < 2) return;
+
+  function labelOf(el) {
+    var copy = el.cloneNode(true);
+    copy.querySelectorAll('button, [role="group"]').forEach(function (n) { n.remove(); });
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function slug(text) {
+    return 'sec-' + text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  var links = [];
+  headings.forEach(function (h) {
+    var label = labelOf(h);
+    if (!h.id) h.id = slug(label);
+    var li = document.createElement('li');
+    if (h.matches(SUB.join(','))) li.className = 'toc-sub';
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = label;
+    li.appendChild(a);
+    list.appendChild(li);
+    links.push({ heading: h, link: a });
+  });
+  toc.hidden = false;
+
+  function update() {
+    var current = links[0];
+    links.forEach(function (item) {
+      // offsetParent is null for hidden sections (e.g. filtered-out years)
+      if (item.heading.offsetParent && item.heading.getBoundingClientRect().top < 100) current = item;
+    });
+    // at the very top, mark the first section
+    if (window.scrollY < 10) current = links[0];
+    // at the very bottom, mark the last visible section
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      for (var i = links.length - 1; i >= 0; i--) {
+        if (links[i].heading.offsetParent) { current = links[i]; break; }
+      }
+    }
+    links.forEach(function (item) {
+      item.link.classList.toggle('toc-active', item === current);
+      // drop entries whose section is hidden (e.g. Events filters)
+      item.link.parentElement.hidden = !item.heading.offsetParent;
+    });
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  // page controls (filters, toggles) can show or hide sections
+  document.addEventListener('click', function () { setTimeout(update, 0); });
+  update();
+})();
+
 // ── Tab key → 4 spaces in tool textareas ────────────────
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Tab' || !e.target.classList.contains('csv-textarea')) return;
