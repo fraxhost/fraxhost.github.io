@@ -78,7 +78,7 @@
   /* ─── Root defaults ──────────────────────────────── */
   font-family: var(--font-family);
   line-height: 1.6;
-  font-size: 16px;
+  font-size: 100%; /* follows the browser setting; the text size control scales it */
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -333,6 +333,69 @@ a.sidebar-title-link:hover .site-name { text-decoration: underline; text-decorat
   color: var(--color-text-muted);
   margin: 0.5rem 0 0;
   line-height: 1.5;
+}
+
+/* ─── Text size control (sidebar + mobile menu) ───── */
+.text-size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.sidebar-text-size {
+  margin-top: auto;
+  padding: 0.6rem 1.1rem;
+  border-top: 1px solid var(--color-border);
+}
+.sidebar-text-size + .sidebar-views { margin-top: 0; }
+.navbar-menu .text-size {
+  margin: 0.5rem 0 0;
+  padding: 0.65rem var(--layout-padding) 0;
+  border-top: 1px solid var(--color-border);
+}
+.text-size-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+.text-size-options {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.text-size-options button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  padding: 0 0 5px;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.text-size-options button:first-child { border-left: 0; }
+.text-size-options button:hover {
+  background: var(--color-background-link-hover);
+  color: var(--color-text-navbar-hover);
+}
+.text-size-options button[aria-pressed="true"] {
+  background: var(--color-background-link-hover);
+  color: var(--color-text-link);
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+.text-size-options button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
 }
 
 /* ─── Name glitch (plays once per hover) ────────────── */

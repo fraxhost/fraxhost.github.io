@@ -69,6 +69,28 @@ applyScheme(getScheme());
   });
 });
 
+// ── Text size control ──────────────────────────────────
+// Scales the root font size; every size on the site is in rem,
+// so the whole page grows with it. The choice persists across pages
+// (the <head> script applies it before first paint).
+const TEXT_SCALES = ['100', '112.5', '125', '150'];
+
+function applyTextScale(scale) {
+  if (!TEXT_SCALES.includes(scale)) scale = '100';
+  document.documentElement.style.fontSize = scale === '100' ? '' : scale + '%';
+  if (scale === '100') localStorage.removeItem('textScale');
+  else localStorage.setItem('textScale', scale);
+  document.querySelectorAll('.text-size button').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.scale === scale));
+  });
+}
+
+applyTextScale(localStorage.getItem('textScale') || '100');
+
+document.querySelectorAll('.text-size button').forEach((btn) => {
+  btn.addEventListener('click', () => applyTextScale(btn.dataset.scale));
+});
+
 // ── Page table of contents ───────────────────────────
 // Lists each page's section titles in the right-hand rail and
 // highlights the section currently in view. Shown only when a page
