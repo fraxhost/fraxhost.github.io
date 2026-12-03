@@ -389,45 +389,66 @@ page_css: teaching
     var track = document.getElementById("sv-track");
     var title = document.getElementById("sv-title");
     var count = document.getElementById("sv-count");
+    var prev = document.getElementById("sv-prev");
+    var next = document.getElementById("sv-next");
     var total = 0;
     var idx = 0; // slide we are on, or heading to
     var settle;
 
+    var doc = false; // true for portrait handouts, which scroll vertically
+
+    function step() {
+      if (!doc) return track.clientWidth;
+      var first = track.firstElementChild;
+      return first ? first.offsetHeight + parseFloat(getComputedStyle(track).rowGap || 0) : 1;
+    }
+
     function current() {
-      return Math.round(track.scrollLeft / track.clientWidth);
+      return Math.round((doc ? track.scrollTop : track.scrollLeft) / step());
     }
 
     function updateCount() {
-      count.textContent = current() + 1 + " / " + total;
+      count.textContent = Math.min(current() + 1, total) + " / " + total;
     }
 
     function go(i) {
       idx = Math.max(0, Math.min(total - 1, i));
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.scrollTo({ left: idx * track.clientWidth, behavior: still ? "auto" : "smooth" });
+      var to = { behavior: still ? "auto" : "smooth" };
+      to[doc ? "top" : "left"] = idx * step();
+      track.scrollTo(to);
     }
 
-    document.querySelectorAll(".slide-thumb").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var base = btn.dataset.deck;
-        total = parseInt(btn.dataset.count, 10);
-        title.textContent = btn.dataset.title;
-        track.innerHTML = "";
-        for (var i = 1; i <= total; i++) {
-          var img = document.createElement("img");
-          img.src = base + "/" + String(i).padStart(3, "0") + ".jpg";
-          img.alt = "Slide " + i + " of " + total;
-          img.loading = "lazy";
-          img.width = 1280;
-          img.height = 720;
-          track.appendChild(img);
-        }
-        dlg.showModal();
-        track.scrollLeft = 0;
-        idx = 0;
-        updateCount();
-        track.focus();
-      });
+    // one listener for every deck on the page, including the workshop
+    // cards further down (they come after this script in the HTML)
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".slide-thumb");
+      if (!btn) return;
+      var base = btn.dataset.deck;
+      var unit = btn.hasAttribute("data-doc") ? "Page" : "Slide";
+      doc = unit === "Page";
+      dlg.classList.toggle("sv-doc", doc);
+      dlg.setAttribute("aria-label", doc ? "Page viewer" : "Slide viewer");
+      prev.setAttribute("aria-label", "Previous " + unit.toLowerCase());
+      next.setAttribute("aria-label", "Next " + unit.toLowerCase());
+      total = parseInt(btn.dataset.count, 10);
+      title.textContent = btn.dataset.title;
+      track.innerHTML = "";
+      for (var i = 1; i <= total; i++) {
+        var img = document.createElement("img");
+        img.src = base + "/" + String(i).padStart(3, "0") + ".jpg";
+        img.alt = unit + " " + i + " of " + total;
+        img.loading = "lazy";
+        img.width = 1280;
+        img.height = doc ? 1656 : 720;
+        track.appendChild(img);
+      }
+      dlg.showModal();
+      track.scrollTop = 0;
+      track.scrollLeft = 0;
+      idx = 0;
+      updateCount();
+      track.focus();
     });
 
     // after the user swipes or scrolls, sync idx to where they stopped
@@ -436,22 +457,122 @@ page_css: teaching
       clearTimeout(settle);
       settle = setTimeout(function () { idx = current(); }, 150);
     }, { passive: true });
-    document.getElementById("sv-prev").addEventListener("click", function () { go(idx - 1); });
-    document.getElementById("sv-next").addEventListener("click", function () { go(idx + 1); });
+    prev.addEventListener("click", function () { go(idx - 1); });
+    next.addEventListener("click", function () { go(idx + 1); });
     document.getElementById("sv-close").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+      var fwd = e.key === "ArrowRight" || (doc && e.key === "ArrowDown");
+      var back = e.key === "ArrowLeft" || (doc && e.key === "ArrowUp");
+      if (fwd) { e.preventDefault(); go(idx + 1); }
+      if (back) { e.preventDefault(); go(idx - 1); }
     });
     // click on the dark backdrop closes the viewer
     dlg.addEventListener("click", function (e) {
       if (e.target === dlg) dlg.close();
     });
-    dlg.addEventListener("close", function () { track.innerHTML = ""; });
+    dlg.addEventListener("close", function () { if (!dlg.open) track.innerHTML = ""; });
   })();
 </script>
 
 <p class="teach-takeaway">These slides show how I turn a semester project into lectures that build on one another, from configuration management to continuous delivery.</p>
+
+<div class="teach-title teach-title-spaced">Workshops</div>
+
+<p class="teach-plan-intro">
+  Hands-on handouts I prepared for <strong>Inkwell</strong>, the semester project in
+  <strong>CS 415/515: Software Design and Development</strong>, Fall 2026.
+</p>
+
+<ol class="slide-grid">
+
+  <li class="slide-card">
+    <button type="button" class="slide-thumb slide-thumb-doc" data-deck="/assets/workshops/W1" data-count="10" data-doc data-title="Workshop 1: Process, stack decisions, and the first repository scaffold" aria-label="Read all 10 pages of Workshop 1: Process and Repository Scaffold">
+      <img src="/assets/workshops/W1/001.jpg" alt="First page of Workshop 1: Process, stack decisions, and the first repository scaffold" loading="lazy" width="1280" height="1656" />
+      <span class="slide-thumb-hint"><i class="fas fa-book-open" aria-hidden="true"></i> Read all 10 pages</span>
+    </button>
+    <div class="slide-body">
+      <div class="slide-info">
+        <div class="slide-num">Workshop 1</div>
+        <div class="teach-plan-name">Process and Repository Scaffold</div>
+        <div class="slides-meta">10 pages</div>
+      </div>
+      <div class="slide-downloads">
+        <a class="phil-download" href="/assets/workshops/W1.pdf" download="CS415-515 Workshop 1.pdf"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="slide-card">
+    <button type="button" class="slide-thumb slide-thumb-doc" data-deck="/assets/workshops/W2" data-count="8" data-doc data-title="Workshop 2: From brief to backlog: user stories, Definition of Done, and sprints" aria-label="Read all 8 pages of Workshop 2: Backlog and Definition of Done">
+      <img src="/assets/workshops/W2/001.jpg" alt="First page of Workshop 2: From brief to backlog: user stories, Definition of Done, and sprints" loading="lazy" width="1280" height="1656" />
+      <span class="slide-thumb-hint"><i class="fas fa-book-open" aria-hidden="true"></i> Read all 8 pages</span>
+    </button>
+    <div class="slide-body">
+      <div class="slide-info">
+        <div class="slide-num">Workshop 2</div>
+        <div class="teach-plan-name">Backlog and Definition of Done</div>
+        <div class="slides-meta">8 pages</div>
+      </div>
+      <div class="slide-downloads">
+        <a class="phil-download" href="/assets/workshops/W2.pdf" download="CS415-515 Workshop 2.pdf"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="slide-card">
+    <button type="button" class="slide-thumb slide-thumb-doc" data-deck="/assets/workshops/W3" data-count="15" data-doc data-title="Workshop 3: Requirements: personas, use cases, and the analysis model" aria-label="Read all 15 pages of Workshop 3: Requirements and Analysis Model">
+      <img src="/assets/workshops/W3/001.jpg" alt="First page of Workshop 3: Requirements: personas, use cases, and the analysis model" loading="lazy" width="1280" height="1656" />
+      <span class="slide-thumb-hint"><i class="fas fa-book-open" aria-hidden="true"></i> Read all 15 pages</span>
+    </button>
+    <div class="slide-body">
+      <div class="slide-info">
+        <div class="slide-num">Workshop 3</div>
+        <div class="teach-plan-name">Requirements and Analysis Model</div>
+        <div class="slides-meta">15 pages</div>
+      </div>
+      <div class="slide-downloads">
+        <a class="phil-download" href="/assets/workshops/W3.pdf" download="CS415-515 Workshop 3.pdf"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="slide-card">
+    <button type="button" class="slide-thumb slide-thumb-doc" data-deck="/assets/workshops/W4" data-count="12" data-doc data-title="Workshop 4: Design: classes, the API contract, and server module boundaries" aria-label="Read all 12 pages of Workshop 4: Design and API Contract">
+      <img src="/assets/workshops/W4/001.jpg" alt="First page of Workshop 4: Design: classes, the API contract, and server module boundaries" loading="lazy" width="1280" height="1656" />
+      <span class="slide-thumb-hint"><i class="fas fa-book-open" aria-hidden="true"></i> Read all 12 pages</span>
+    </button>
+    <div class="slide-body">
+      <div class="slide-info">
+        <div class="slide-num">Workshop 4</div>
+        <div class="teach-plan-name">Design and API Contract</div>
+        <div class="slides-meta">12 pages</div>
+      </div>
+      <div class="slide-downloads">
+        <a class="phil-download" href="/assets/workshops/W4.pdf" download="CS415-515 Workshop 4.pdf"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>
+      </div>
+    </div>
+  </li>
+
+  <li class="slide-card">
+    <button type="button" class="slide-thumb slide-thumb-doc" data-deck="/assets/workshops/W5" data-count="11" data-doc data-title="Workshop 5: Architecture: choosing a modular monolith and recording ADR-001" aria-label="Read all 11 pages of Workshop 5: Modular Monolith and ADR-001">
+      <img src="/assets/workshops/W5/001.jpg" alt="First page of Workshop 5: Architecture: choosing a modular monolith and recording ADR-001" loading="lazy" width="1280" height="1656" />
+      <span class="slide-thumb-hint"><i class="fas fa-book-open" aria-hidden="true"></i> Read all 11 pages</span>
+    </button>
+    <div class="slide-body">
+      <div class="slide-info">
+        <div class="slide-num">Workshop 5</div>
+        <div class="teach-plan-name">Modular Monolith and ADR-001</div>
+        <div class="slides-meta">11 pages</div>
+      </div>
+      <div class="slide-downloads">
+        <a class="phil-download" href="/assets/workshops/W5.pdf" download="CS415-515 Workshop 5.pdf"><i class="fas fa-download" aria-hidden="true"></i> PDF</a>
+      </div>
+    </div>
+  </li>
+
+</ol>
+
+<p class="teach-takeaway">Each workshop turns one lecture into a working increment of the same project, with the design decisions, code, common mistakes, and tasks students submit.</p>
 
 <div class="teach-title teach-title-spaced">Student Engagement Cases</div>
 
