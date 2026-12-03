@@ -661,9 +661,10 @@
 .sv-prev { left: 0.5rem; }
 .sv-next { right: 0.5rem; }
 
-/* workshop handouts: portrait pages. The card shows the top of the
-   first page; the viewer stacks pages and scrolls vertically. */
-.slide-thumb-doc img { object-position: top; }
+/* workshop handouts: the card shows the cover's title block (cover.jpg);
+   the viewer stacks the portrait pages and scrolls vertically. */
+.slide-thumb-doc { background: #131a2c; } /* the cover's own navy */
+.slide-thumb-doc img { object-fit: contain; }
 
 .slide-viewer.sv-doc { width: min(94vw, 900px); }
 
